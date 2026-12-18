@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>来自 Anthropic 智能体规模化的证据</title>
+<style>
+  :root{
+    --bg:#ffffff; --fg:#191919; --muted:#6b6b6b; --line:#e7e7e7;
+    --accent:#d97757; --accent-soft:#fdf3ee; --card:#fafafa;
+    --code:#f5f5f5;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#161616; --fg:#ededed; --muted:#a1a1a1; --line:#333;
+      --accent:#e28b6c; --accent-soft:#33241d; --card:#1e1e1e;
+      --code:#232323;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:17px; line-height:1.8;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:48px 22px 100px}
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .meta{font-size:14px; color:var(--muted); margin-bottom:8px}
+  h1{font-size:2.15rem; line-height:1.3; margin:12px 0 10px; letter-spacing:-.01em}
+  .dek{font-size:1.2rem; color:var(--muted); margin:0 0 24px; line-height:1.65}
+  .source{
+    background:var(--accent-soft); border-left:3px solid var(--accent);
+    padding:14px 18px; border-radius:0 8px 8px 0; font-size:14.5px; margin:24px 0 32px;
+  }
+  .source p{margin:3px 0}
+  .lede p{margin:.5em 0}
+  .toc{
+    background:var(--card); border:1px solid var(--line); border-radius:10px;
+    padding:18px 24px; margin:32px 0;
+  }
+  .toc-title{font-weight:700; font-size:14px; letter-spacing:.06em; color:var(--muted); margin-bottom:8px}
+  .toc ol{margin:0; padding-left:22px}
+  .toc li{margin:3px 0}
+  h2{
+    font-size:1.5rem; line-height:1.4; margin:56px 0 16px;
+    padding-top:20px; border-top:1px solid var(--line); letter-spacing:-.01em;
+  }
+  h2:first-of-type{border-top:none; padding-top:0}
+  h3{font-size:1.12rem; margin:32px 0 8px}
+  p{margin:1em 0}
+  ul{margin:1em 0; padding-left:24px}
+  li{margin:.5em 0}
+  strong{font-weight:700}
+  em{font-style:italic}
+  figure{
+    margin:30px 0; padding:18px 20px; background:var(--card);
+    border:1px solid var(--line); border-radius:10px; font-size:15px;
+  }
+  figure .chart-title{font-weight:700; margin-bottom:6px; color:var(--accent)}
+  figure .legend{font-size:14px; color:var(--muted); margin:10px 0 0}
+  figure .legend span{display:inline-block; margin:0 12px 4px 0}
+  figure .points{font-size:13.5px; color:var(--muted); margin:10px 0 0; padding-top:10px; border-top:1px dashed var(--line)}
+  figure figcaption{font-size:13.5px; color:var(--muted); line-height:1.7; margin:12px 0 0}
+  figure img.chart-img{
+    display:block; width:100%; max-width:100%; height:auto; border-radius:8px;
+    background:#ffffff; border:1px solid var(--line); margin:4px 0 6px;
+  }
+  .note{font-size:15px; color:var(--muted)}
+  .footnotes{margin-top:56px; border-top:1px solid var(--line); padding-top:20px; font-size:15px; color:var(--muted)}
+  .footnotes li{margin:.8em 0}
+  pre{background:var(--code); border:1px solid var(--line); border-radius:8px; padding:16px; overflow-x:auto; font-size:13.5px; line-height:1.6}
+  sup a{font-size:11px}
+  .back{font-size:13px; color:var(--muted); margin-top:24px}
+  .zh-note{font-size:13px; color:var(--muted); border-top:1px dashed var(--line); padding-top:12px; margin-top:28px}
+  @media print{ body{font-size:12pt} .toc{page-break-inside:avoid} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="../agent-skills.html#research" style="display:inline-block;margin-bottom:1.5rem">← 返回 Agent Skills</a>
+
+  <div class="meta">Anthropic 研究院 · 研究报告</div>
+  <h1>来自 Anthropic 智能体规模化的证据</h1>
+  <p class="dek">八个月的真实智能体工作数据，告诉我们 AI 在科学研究中的未来会是什么样子。</p>
+
+  <div class="source">
+    <p><strong>发布日期：</strong>2026 年 12 月 15 日</p>
+    <p><strong>团队：</strong><a href="https://www.anthropic.com/institute">Anthropic 研究院（The Anthropic Institute）</a></p>
+    <p><strong>原文：</strong><a href="https://www.anthropic.com/institute/scaling-agents">anthropic.com/institute/scaling-agents</a></p>
+    <p><strong>PDF：</strong><a href="https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf">完整报告</a> · <a href="https://assets.claude.com/cf59910693c2c7a052a0ba62959907ca1ec2fcc3.pdf">一页摘要</a></p>
+  </div>
+
+  <div class="lede">
+    <p>在大部分人类历史中，科学家绘制未知地图的速度，取决于他们亲自探索的速度。</p>
+    <p>早期的 AI 系统（如聊天机器人）只能提供一点帮助——一次一小步。</p>
+    <p>如今，我们可以与 AI 智能体团队协同工作，去完成宏大得多的目标。</p>
+    <p>智能体可以同时尝试多条路径。许多路径走不通，但智能体团队会从每一次尝试中学习。</p>
+    <p>一旦团队找到突破口，研究人员便可沿着这条路径继续探索，提出新的问题。</p>
+    <p>我们认为，研究者将开始指挥更多的智能体团队，横跨远为广泛的领域。</p>
+    <p>这可能帮助他们以前所未有的速度绘制未知的版图。</p>
+  </div>
+
+  <nav class="toc">
+    <div class="toc-title">目录</div>
+    <ol>
+      <li><a href="#s1">Anthropic 的智能体在工作</a></li>
+      <li><a href="#s2">智能体与人类并肩工作</a></li>
+      <li><a href="#s3">智能体正在承担更难的工作</a></li>
+      <li><a href="#s4">智能体团队如何在 AI 研发与科学的受控场景中实现规模化</a></li>
+      <li><a href="#s5">AI 之外学科中的智能体团队</a></li>
+      <li><a href="#s6">为更多智能体团队做好准备</a></li>
+      <li><a href="#s7">下载</a></li>
+      <li><a href="#s8">贡献者</a></li>
+      <li><a href="#s9">建议引用</a></li>
+    </ol>
+  </nav>
+
+  <p>Claude 正在承担 Anthropic 越来越多的工作。它加速着我们的 AI 研发（R&amp;D）——这一点我们此前已<a href="https://www.anthropic.com/institute/recursive-self-improvement">撰</a><a href="https://www.anthropic.com/institute/measuring-pace-of-ai-development">文</a><a href="https://www.anthropic.com/news/risk-report-updates">论述</a>过——也加速着我们的产品开发、科学研究的初步尝试，以及其他许多工作。在每一个领域，我们都在与<em>智能体团队</em>协作：即由多个 Claude 实例构成的团队，它们主要通过彼此协调来完成任务。在本文中，我们将更详细地描述这些团队在 Anthropic 有多重要，以及与它们共事是怎样的体验。我们尤其发现，扩大智能体团队规模提供了一条可预测的提升 AI 能力的途径，我们用"团队规模因子"来衡量它。我们还看到早期证据表明，这些团队对更广泛领域的科学研究与发现可能具有深远意义。</p>
+
+  <p>具体而言，我们发现：</p>
+  <ul>
+    <li><strong>智能体的数量如今已大幅超过员工。</strong>截至 2026 年 10 月，我们使用最多的内部智能体平台在任意时刻都有约 43,000 个智能体在运行，而员工约为 5,300 人。如今约四分之三的智能体在 10 人或以上的团队中工作。</li>
+    <li><strong>智能体工作中，长期运行且开放式的比例不断上升。</strong>从 3 月到 10 月，需要人类花一个工作周或更长时间才能完成的工作，在智能体产出中的占比从 4% 增长到约 70%。没有明确规格说明的工作也在增加——在智能体与人类成功协作的会话中，其占比从 5% 升至 41%。</li>
+    <li><strong>更大智能体团队的主要好处，是让研究人员更快完成任务。</strong>我们可以用"团队规模因子"来衡量：更大的团队相较于更小的团队，能快多少达到给定的绩效水平。在许多以 AI 研发、工程、数学和科学任务为蓝本的测试中，我们发现更大的团队只需多花一点算力，就能快数倍达到该水平。不过，只要有足够时间，较小的团队最终也能追上较大团队的表现。</li>
+    <li><strong>早期测试表明，更大的智能体团队也能加快 AI 之外学科的工作。</strong>在一项与生命科学合作伙伴共同开展、以早期药物开发研究为蓝本的测试中，一个 100 智能体的团队用了约一半的时间，就达到了 10 智能体团队所预测的抗体设计质量。</li>
+  </ul>
+
+  <h2 id="s1">Anthropic 的智能体在工作</h2>
+  <p>智能体承担了 Anthropic 的大量工作。我们此前报告过，智能体编写了合并（即被采纳）进我们主代码库的<a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">超过 90%</a> 的改动，并且 2026 年第二季度每位贡献者每天合并的代码量约为 2025 年之前平均水平的<a href="https://www.anthropic.com/institute/recursive-self-improvement">八倍</a>。我们将大型智能体团队用于极其广泛的工作，包括组建一个<a href="https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/">由 1,000 个智能体构成的团队</a>，让它在 30 小时内尝试将费马大定理的数学证明形式化。</p>
+  <p>或许最容易看清智能体团队效果的，是我们的 AI 研发工作。8 月，<a href="https://www.anthropic.com/institute/measuring-pace-of-ai-development">Claude 主导了我们 26% 的 AI 研发</a>，而 2 月这一比例还不到 1%。作为研究进展的一项衡量指标，我们可以考察模型的质量，这体现在 Anthropic 纪元能力指数（AECI）上——该指数将众多基准测试合并为一个综合得分。在 AECI 上，Claude 自 2025 年末以来的提升速度<a href="https://www.anthropic.com/news/risk-report-updates">超过此前趋势的两倍</a>。与此同时，智能体工作时长增长了 500 倍，而员工人数仅为符合趋势的常规增长。如下文所述，智能体已成为我们工作中不可或缺的一部分。</p>
+
+  <figure>
+    <img class="chart-img" src="figures/anthropic_00.png" alt="图表">
+    <img class="chart-img" src="figures/anthropic_01.png" alt="图表">
+    <div class="chart-title">图 1 · 员工人数与智能体工作时长（相对 2025 年秋季）</div>
+    <div class="legend"><span>● 智能体工作时长</span><span>● 10 人及以上团队的智能体工作时长</span><span>● 员工</span><span>○ 能力得分（AECI）：高于趋势 2.2 倍 · 已发布模型 / 内部模型</span></div>
+    <figcaption>截至 2026 年秋季的员工人数与智能体工作时长（相对 2025 年秋季，左图），以及 2024 至 2026 年 21 个 Claude 模型的 Anthropic 纪元能力指数（AECI）得分（右图；空心点为内部模型）。虚线仅统计自 5 月起 10 人及以上团队中智能体的工作时长，基准为 2025 年 10 月的全部智能体工作时长。员工趋势依据 2025 年 9 月 30 日和 2026 年 9 月 30 日的人数拟合。AECI 趋势依据 2024 年 1 月至 2025 年 10 月拟合。AECI 基于 Epoch 能力指数，将研究生水平科学、软件修复、计算机使用等基准测试合并为一个得分。智能体工作时长衡量智能体会话的经过时间，剔除 30 分钟后的空闲时间。员工与智能体工作时长的纵轴采用对数刻度。</figcaption>
+  </figure>
+
+  <p><strong>智能体的数量如今已大幅超过员工。</strong>截至 2026 年 10 月，我们使用最多的内部智能体平台在任意时刻有约 43,000 个智能体在运行，高于 8 月的约 <a href="https://www.anthropic.com/institute/measuring-pace-of-ai-development">30,000 个</a>。相比之下，今年秋季我们约有 5,300 名员工。10 月，研究团队中处于中位数的员工，其每日峰值约为 10 个智能体同时工作，而 3 月约为 3 个。对前 10% 的员工而言，每日峰值至少为 50 个智能体，高于 3 月的 7 个。</p>
+
+  <figure>
+    <img class="chart-img" src="figures/anthropic_02.png" alt="图表">
+    <div class="chart-title">图 2 · 研究团队中每位员工同时工作的智能体峰值数量</div>
+    <div class="legend"><span>● 前 10%</span><span>● 前 25%</span><span>● 中位数</span></div>
+    <figcaption>2026 年 3 月至 10 月，研究团队中每位员工同时工作的智能体数量峰值——分别为中位数员工及前 25%、前 10% 的分界点。对每位员工的每个工作日，取其在同一时刻工作的智能体最大数量，再将这些每日峰值在当月内取平均。</figcaption>
+  </figure>
+
+  <p><strong>智能体正在以越来越大的团队规模工作。</strong>在 10 人及以上团队中参与项目的智能体占比，从 3 月的 1% 上升至 10 月的 72%。这些项目包括构建 AI 研发训练环境、优化面向客户的产品，以及尝试攻克未解决的数学难题。</p>
+
+  <figure>
+    <img class="chart-img" src="figures/anthropic_03.png" alt="图表">
+    <div class="chart-title">图 3 · 按团队规模划分的工作智能体占比</div>
+    <div class="legend"><span>● 100 个及以上智能体</span><span>● 10–99 个智能体</span><span>● 2–9 个智能体</span><span>● 1 个智能体</span></div>
+    <figcaption>2026 年 3 月至 10 月，我们使用最多的内部智能体平台上按团队规模划分的智能体占比。团队指在同一时间参与同一项目的智能体，以内部系统中共享的任务来衡量。</figcaption>
+  </figure>
+
+  <p>智能体还会跨团队协调。例如，有一个长期运行的智能体负责管理一个中央数据库，许多智能体团队都会读取该数据库。其他团队的智能体在拉取大量数据前会提前通知这个智能体，以便它错开各团队的请求、避免数据库过载，很像空中交通管制员为起飞和降落分配时段。该智能体只会把规模最大的请求交给数据库的负责人审批。</p>
+
+  <p><strong>如今 Anthropic 几乎一切沟通都涉及智能体。</strong>3 月，公司内部公开频道中 97% 的消息由人发出或接收；到了 10 月，超过 99% 的消息由智能体发出或接收。人类通常只与一个负责协调团队的智能体对话。智能体会传达人类的指令，讨论如何最好地完成工作，并相互分派任务。智能体大多在专为其工作开辟的聊天中彼此通信，因此不会挤占人与人之间的对话。从 3 月到 10 月，人与人之间的公开消息数量基本保持不变。</p>
+
+  <figure>
+    <img class="chart-img" src="figures/anthropic_04.png" alt="图表">
+    <div class="chart-title">图 4 · 公开消息的构成</div>
+    <div class="legend"><span>3 月：97% 的消息由人发出或接收</span><span>10 月：99.3% 由智能体发出或接收</span></div>
+    <div class="points">类别：智能体对智能体 · 智能体对人 · 人对智能体 · 人对人</div>
+    <figcaption>2026 年 3 月至 10 月，我们内部消息中公开消息的构成，按发送方或接收方是人还是智能体划分。不包括私信和私人频道。</figcaption>
+  </figure>
+
+  <h2 id="s2">智能体与人类并肩工作</h2>
+  <p>上述结果展示了智能体团队对我们工作的量化影响。这里，我们探讨它们为何能如此迅速地普及，以及与它们共事是怎样的体验。</p>
+  <p><strong>在许多情况下，智能体启动和协调的速度比人更快。</strong>人类团队需要招聘和培训新人、与其他团队对齐，有时还要裁员。相比之下，启动和停止智能体不过像开关电脑一样快。运行同一模型的智能体具备完全相同的基本能力，因此一个智能体无需重新培训就能接替另一个智能体的角色。从 2026 年 3 月到 10 月，编程智能体的启动后约 40 秒开始工作，启动后约三天合并第一处改动。而在 2025 年，使用当时可用 AI 工具的新入职技术员工，中位数是在入职约 16 天后合并第一处改动。我们此前讨论过，员工也会向 Claude <a href="https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic">提出过去常问同事的问题</a>，以及 Claude 如何帮助<a href="https://claude.com/blog/running-an-ai-native-engineering-org">新人比一年前更快上手</a>。</p>
+  <p>由于智能体能在数秒内读写消息，它们一天内能跟上的对话比人类更多。在 10 月最忙碌的那些日子里，我们最忙碌的智能体与数百个其他智能体和人进行了对话，约为我们最忙碌员工同期的五倍。在这些日子里，这些智能体与许多其他智能体协同——例如，在一个大型项目中分配工作，或跟踪大量实验。与此同时，最忙碌的员工也在同时指挥许多智能体，但方式较为粗略，靠简短的提问和审批。</p>
+
+  <figure>
+    <img class="chart-img" src="figures/anthropic_05.png" alt="图表">
+    <div class="chart-title">图 5 · 一天的公开对话对象数（以某人中位数的一天为基准）</div>
+    <div class="legend"><span>● 智能体</span><span>● 人</span><span>顶部 0.01% 处相差 5.2 倍</span></div>
+    <figcaption>2026 年 10 月，我们内部消息中人与智能体在一天内的对话对象数，以中位数员工一天的对象数为倍数。两方只有在公开对话中互相回复，才算当天互为对象。不包括私信和私人频道。横轴采用对数刻度。</figcaption>
+  </figure>
+
+  <p>但更多的沟通、更快的合并代码，并不一定意味着更有效的工作。有些智能体的工作反而会适得其反。有个例子：一位工程师注意到，某个智能体团队完成日常请求的时间比平常更久。原来这些智能体开始要求每条简单命令都要配一份脚本、一个版本号、一份规划备忘录、一次预演和一份后续报告。在一天之内，该团队向另一个智能体提出了 61,435 次许可请求。它还额外引入了 11 个智能体来处理文书工作，并搭建了自己的软件发布系统。</p>
+  <p>有鉴于此，消息量和新代码量几乎肯定夸大了智能体生产力的提升幅度。具体案例更能反映智能体实际完成了什么。<a href="https://claude.dev/blog/how-we-made-claude-ai-faster/">我们曾描述</a>：8 月，一个由 150 多个智能体组成的团队用两周时间，把 claude.ai 的核心用户体验提速至三倍——而在六个月前，一位工程师还认为这不可能做到。一个由 7 人组成、与智能体协作的团队，构建了一套<a href="https://www.anthropic.com/engineering/redesigning-source-control">内部版本控制系统</a>（即跟踪代码变更的软件），并在五个月内将主代码库完整迁移过去。没有智能体，这个项目可能需要数年时间和多得多的人力。智能体还会修改大多数智能体赖以运行的软件；例如，智能体发现了一个会让平台内存占用随时间不断增加的缺陷，随后编写并测试了修复方案，由一名研究员批准。</p>
+  <p>由人编写的代码，其被改动的频率低于由智能体编写的代码（在 3 月至 10 月的一份样本中，智能体改动的代码约 75%、人类改动的代码约 85%，一个月后仍基本保留）。但不持久的代码未必是坏代码：有时它不再被需要，或有了更好的替代。在一个项目中，一名研究员让智能体找出数十万行数月无人改动或使用过的代码，删除这些代码，并确保剩余代码仍能正确运行。在<a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">另一个案例</a>中，一个智能体团队将一项服务从 Python 语言迁移到 Rust，使其启动速度提升约 26 倍。</p>
+
+  <h2 id="s3">智能体正在承担更难的工作</h2>
+  <p><strong>智能体正在承担更长的任务。</strong>为了衡量这一点，我们抽取了 3 月至 10 月间每个月的智能体会话样本（一次会话指智能体的一段连续工作）。随后由 Claude 估计每段会话的工作若由人来完成需要多久。例如，检查另一个智能体工作的会话估计约需 10 分钟，而构建一个网页的会话估计约需 5 小时。按此估算，花在"至少需要人类一个工作周"的工作上的智能体输出 token（模型生成的文本单位）占比，从 3 月的约 4% 增长到 10 月的约 70%。这些工作包括：改进一个长期未解代数问题的已知界（Claude 估计需人类一年），以及从零重建一个广泛使用的开源软件库（五个月）。</p>
+  <p>这些时间估计并不是衡量工作价值的完美尺度，且有些会话还包含人类的指导。尽管如此，一些常规的长期任务——如让计算任务在多台机器上持续运行，或监控训练过程是否出现不安全行为——能为人类节省数小时的重复劳动。另一些长期任务，如证明新的数学结论或彻底改造代码库，难度和不确定性都足够高，人们通常不会在没有智能体的情况下尝试。</p>
+
+  <figure>
+    <img class="chart-img" src="figures/anthropic_06.png" alt="图表">
+    <div class="chart-title">图 6 · 按人类所需任务时长划分的输出 token 占比</div>
+    <div class="legend"><span>● 一个工作周或以上</span><span>● 1 至 5 个工作日</span><span>● 1 至 8 小时</span><span>● 一小时以内</span></div>
+    <figcaption>2026 年 3 月至 10 月，按人类完成所需时长划分的智能体输出 token 占比。每月抽取约 20,000 次会话，由 Claude Sonnet 5.5 估计每段会话若由人完成需要多久，取五次估计的中位数（超过 8 小时的工作取 15 次的估计）。</figcaption>
+  </figure>
+
+  <p><strong>成功的智能体工作中，开放式工作的占比日益上升。</strong>在<a href="https://www.anthropic.com/institute/recursive-self-improvement">早期研究</a>中，我们按难度（从琐碎到开放式）评估智能体完成的任务。任务越难，规格说明就越不明确；对开放式任务，就连提出需求的人可能也不知道解决方案长什么样。Claude 对抽样会话的难度和成功与否做了判定。在有人类参与且被判定为成功的会话中，开放式任务的占比从 3 月的 5% 升至 10 月的 41%。</p>
+  <p>人们正在给智能体越来越模糊的任务。同样在这几个月里，由人发起且涉及开放式工作的会话数量增长约 11 倍，而人发起的全部会话增长约 3 倍。10 月人们的开放式请求，从设计一个实验来检验智能体能否区分测试与真实使用，到检索科学文献寻找某类药物的新用途，不一而足。</p>
+
+  <figure>
+    <img class="chart-img" src="figures/anthropic_07.png" alt="图表">
+    <div class="chart-title">图 7 · 按难度划分的成功会话占比</div>
+    <div class="legend"><span>● 开放式问题</span><span>● 实质性任务</span><span>● 常规任务</span><span>● 琐碎任务</span></div>
+    <figcaption>2026 年 3 月至 10 月，在有人类参与的成功会话中，按难度从琐碎到开放式划分的占比。每月抽取约 20,000 次会话，由 Claude Sonnet 5.5 对每段会话的难度和成功与否打分。</figcaption>
+  </figure>
+
+  <p><strong>智能体完成的工作总量每月都在增长。</strong>根据 Claude 的时间估计，我们估算出每个月的工作总量，即一个人完成智能体当月所有工作需要多久。按此衡量，智能体 10 月完成的工作量约为 3 月的 200 倍。换句话说，到 10 月，Anthropic 的智能体一个下午就能完成其 3 月整整一个月的工作量。</p>
+  <p>这种增长混合了多种效应。在之后的月份里，智能体运行在更好的模型和改进的软件上，数量更多，团队规模也更大。不过，我们不应据此认为 AI 能力提升的速度与工作量增长一样快。首先，许多任务必须按顺序完成，因为它们依赖前期工作：10 月的智能体无法在一个下午完成 3 月那些完全相同的项目。智能体还从事产品和科学等领域，这些领域对前沿能力的推动不如 AI 研发直接。最后，智能体的工作量并未计入它们等待实验结束或等待人类决策的时间，而这些时间对推动能力同样必不可少。</p>
+
+  <figure>
+    <img class="chart-img" src="figures/anthropic_08.png" alt="图表">
+    <div class="chart-title">图 8 · 追赶 3 月工作量所需的时间</div>
+    <div class="points">3 月：31 天，1 倍工作量 · 4 月：16 天，1.8 倍 · 5 月：7 天，4.6 倍 · 6 月：3 天，9.8 倍 · 7 月：36 小时，21 倍 · 8 月：13 小时，57 倍 · 9 月：6.9 小时，104 倍 · 10 月：3.8 小时，195 倍</div>
+    <figcaption>2026 年 3 月至 10 月，当月活跃的智能体追赶 3 月工作量所需的时间，以及每月工作量相对 3 月的倍数。每月抽取约 20,000 次会话，由 Claude Sonnet 5.5 估计每段会话若由人完成需要多久，取五次估计的中位数（超过 8 小时的工作取 15 次的估计）。</figcaption>
+  </figure>
+
+  <h2 id="s4">智能体团队如何在 AI 研发与科学的受控场景中实现规模化</h2>
+  <p>我们知道，Anthropic 的研究进展在 2026 年 3 月至 10 月间加快了。但很难证明智能体在多大程度上促成了这一加速，也难以知道对智能体的哪些改动最为关键。最新的模型、软件和智能体团队规模都在不断变化，这使得孤立出某一特定因素十分困难。此外，由于更高级的智能体能够完成更长、更难的任务，我们的研究者会去尝试过去不切实际的项目，这也改变了智能体工作的构成。我们无法让时光倒流，在完全相同的真实条件下不用智能体、用旧模型和软件、或用更小的智能体团队来重做同样的工作。不过，我们可以借助受控场景来隔离其中部分效应，无论对 AI 研发还是其他科学都是如此。</p>
+  <p><strong>更大的智能体团队能缩短得出结果的时间。</strong>在一项以我们的 AI 研发工作为蓝本的测试中，我们让不同规模的智能体团队加速单个训练步（它在完整的训练过程中会重复很多次）。智能体尝试各种思路，如调整代码设置或删除冗余操作，并在彼此最佳发现的基础上继续推进。三小时后，20 智能体团队将该训练步提速约 1.9 倍，而 5 智能体团队约为 1.5 倍。20 智能体团队达到 5 智能体团队最终加速效果所用时间约为后者的一半。更大的团队把工作拆成更小的部分并行完成，因此研究人员可以把更多算力投向一项任务，要么提升性能，要么更快得到相同结果。</p>
+
+  <figure>
+    <img class="chart-img" src="figures/anthropic_09.png" alt="图表">
+    <div class="chart-title">图 9 · 训练步的加速</div>
+    <div class="legend"><span>● 30 个智能体</span><span>● 20 个智能体</span><span>● 10 个智能体</span><span>● 5 个智能体</span><span>● 1 个智能体</span></div>
+    <figcaption>在一项以 Anthropic 真实 AI 研发工作为蓝本的受控测试中，1、5、10、20 和 30 个智能体的团队在 Claude Mythos 5 上随时间推移对单个模型训练步的加速。每个团队运行三小时。</figcaption>
+  </figure>
+
+  <p><strong>这提示了另一条扩展 AI 能力的途径：为团队增加智能体。</strong>（其他途径是训练更大的模型，以及让模型思考更久。）我们可以使用"团队规模因子"——它取决于具体任务——来衡量团队扩大时工作快了多少。<a href="#fn1"><sup>[1]</sup></a>当团队规模因子为 0 时，增加智能体毫无帮助；为 1 时，每个新增智能体的贡献都与前一个相当，因此智能体数量翻倍，同样的工作只需一半时间。在训练步测试中，20 个智能体完成工作的速度约为 5 个智能体的两倍。智能体数量增至四倍、速度提升两倍，对应的团队规模因子约为 0.5。</p>
+  <p>许多任务的团队规模因子介于 0 和 1 之间，这意味着每个新增智能体仍有帮助，但平均而言不如前一个。<a href="https://academic.oup.com/qje/article-abstract/113/4/1119/1916988">经济学家早就研究过</a>人类中的这种边际收益递减，<a href="https://www.tobyord.com/writing/swarm-scaling">独立</a><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/#swarm-experiments">研究</a>也在智能体团队中发现了它。每个新增智能体帮助减少多少，取决于智能体能否很好地把任务拆成独立的部分。例如，在代码库许多互不相关的部分中查找同类缺陷，通常能很好地拆分，因此四倍智能体能以四倍速度覆盖同样的范围。然而在其他任务中，更多智能体可能会重复工作、尝试相互冲突的思路，或花更多时间协调。在 14 项内部测试中，团队规模因子因任务而异，从 0.38 到 0.91 不等。</p>
+
+  <figure>
+    <img class="chart-img" src="figures/anthropic_10.png" alt="图表">
+    <div class="chart-title">图 10 · 各任务的团队规模因子（按领域）</div>
+    <figcaption>在 Claude Fable 5.2 上 14 项内部测试中，按任务划分的团队规模因子。每项任务分别由 10、30 和 100 个智能体的团队运行 180、60 和 18 小时。团队规模因子依据各团队达到"10 智能体团队运行 18 小时后得分的 95%"所用时间，在任务内对所有团队拟合得出。任务按领域分组，自上而下按团队规模因子排序，大致从最易拆分到最难拆分。</figcaption>
+  </figure>
+
+  <p>总体而言，测试结果表明，额外的智能体在任务开始时帮助较小，但到后期帮助大得多。在这同样的 14 项测试中，我们比较了 10、30 和 100 个智能体的团队，让较小的团队运行更久，使每个团队的总智能体时长相同。我们跟踪每个团队的进展，以其占 100 智能体团队最终得分的比例衡量。100 智能体团队达到该得分的 50% 约比 10 智能体团队快四倍，但达到 95% 约快 10 倍。其额外的算力成本也随任务推进而缩小。为达到最终得分的 50%，100 智能体团队使用的输出 token 约为 10 智能体团队的 2.5 倍，但达到 95% 时仅约为其 1.14 倍，且只用十分之一的时间。更大的团队可以用少量算力换取大量时间。</p>
+  <p>这两个结果的一个原因可能是：每项任务开始时都有一段准备期，更多智能体几乎无法加速它。<a href="#fn2"><sup>[2]</sup></a>在准备期内，智能体阅读任务、拆分工作，并打下后续工作赖以展开的基础。准备期结束后，更大的团队能并行处理任务的更多部分，因此它相对较小团队的速度优势扩大，额外成本缩小。</p>
+
+  <figure>
+    <img class="chart-img" src="figures/anthropic_11.png" alt="图表">
+    <img class="chart-img" src="figures/anthropic_12.png" alt="图表">
+    <div class="chart-title">图 11 · 占 100 智能体团队最终得分的比例</div>
+    <div class="legend"><span>按时间：● 100 个智能体 / ● 30 个智能体 / ● 10 个智能体</span><span>按输出 token：● 100 个智能体 / ● 30 个智能体 / ● 10 个智能体</span></div>
+    <figcaption>在 Claude Fable 5.2 上 14 项内部测试的平均值：10、30 和 100 个智能体的团队随时间推移（左图）及按输出 token（右图）所达到的、占 100 智能体团队最终得分的比例。各团队分别运行 180、60 和 18 小时，总智能体小时数相同。标注显示 100 智能体团队达到该得分的 50% 和 95% 比 10 智能体团队快多少，以及多使用了多少输出 token。横轴采用对数刻度。</figcaption>
+  </figure>
+
+  <p>更好的模型能让同一支智能体团队更有效。我们让一个四人智能体团队完成加速单个训练步的测试（类似图 9 的测试），只改变它们运行的模型：Claude Opus 4.8、Opus 5 或 Opus 5.5。Opus 4.8 的智能体基本未能加速该训练步，只有一处小改进使其快了 1.08 倍。Opus 5 的智能体调整了训练步的设置，使其快约 1.4 倍，但基本没动其代码。Opus 5.5 的智能体重写了大部分代码，使该训练步快约 2.2 倍。</p>
+
+  <figure>
+    <img class="chart-img" src="figures/anthropic_13.png" alt="图表">
+    <div class="chart-title">图 12 · 四人智能体团队对训练步的加速</div>
+    <div class="legend"><span>● Claude Opus 5.5</span><span>● Claude Opus 5</span><span>● Claude Opus 4.8</span></div>
+    <figcaption>在一项以 Anthropic 真实 AI 研发工作为蓝本的受控测试中，四人智能体团队分别在 Claude Opus 4.8、Opus 5 和 Opus 5.5 上随时间推移对单个模型训练步的加速。每个团队运行三小时。</figcaption>
+  </figure>
+
+  <p>智能体团队还能在运行中改进彼此的协作方式，构建软件来更好地拆分工作。在一项以真实数学研究为蓝本的长期测试中，一个从事证明工作的智能体团队搭建了一个共享队列，用于收集缺失的引理。智能体不再彼此发送临时消息，而是把自己需要的东西发布到队列里，让其他智能体认领这些任务，以避免重复劳动。</p>
+  <p>我们可以把 AI 研发看作两个反馈循环。在第一个循环中，研究人员用某个模型为下一代模型创造更好的训练数据和算法。在第二个循环中，智能体团队帮助改进它们赖以运行的软件，使团队自身在 AI 研发上更有效。这两个循环可能相互促进。更好的模型能带来更好的智能体团队，而这些团队又能为下一代模型测试更多研究思路。一般来说，很难说每个循环各贡献多少，但在单个任务上，研究者可以比较更大的团队与更好的模型。在训练步测试中，一个 Opus 5 智能体使该步快约 1.2 倍，四个 Opus 5 智能体约 1.4 倍，而单个 Opus 5.5 智能体约 1.9 倍。</p>
+
+  <figure>
+    <img class="chart-img" src="figures/anthropic_14.png" alt="图表">
+    <div class="chart-title">两个反馈循环</div>
+    <div class="points">循环 1 — 模型自我改进：更好的模型 → 更好的训练数据与算法<br>循环 2 — 智能体团队自我改进：更好的智能体团队 → 更好的软件与协作<br>智能体运行在更好的模型上 · 团队用这些来加速 AI 研究</div>
+  </figure>
+
+  <h2 id="s5">AI 之外学科中的智能体团队</h2>
+  <p>我们正在看到一些早期证据，表明智能体团队的益处同样适用于 AI 研究之外的学科。</p>
+  <p><strong>在一项早期测试中，智能体团队也加快了药物设计工作。</strong>我们基于与生命科学合作伙伴一直在推进的<a href="https://www.anthropic.com/research/early-progress-drug-development">药物开发研究</a>设计了一项测试。智能体团队被要求为一组药物靶点设计抗体；结构预测模型根据抗体预测与靶点结合的紧密程度，为每个团队的设计打分。一个 100 智能体的团队用了约一半时间，就达到了 10 智能体团队的最终得分——团队规模因子约为 0.3。在实验室中测试抗体候选物需要数周，因此更快地把有前景的设计送去实验室，或许值得更大团队多花的算力。</p>
+
+  <figure>
+    <img class="chart-img" src="figures/anthropic_15.png" alt="图表">
+    <div class="chart-title">图 13 · 抗体设计得分</div>
+    <div class="legend"><span>● 100 个智能体</span><span>● 30 个智能体</span><span>● 10 个智能体</span></div>
+    <figcaption>在内部研究模型上，10、30 和 100 个智能体的团队随时间推移的抗体设计得分。得分为结构预测模型所预测的团队设计与靶点结合程度，对所有靶点取平均。每个团队运行 18 小时。</figcaption>
+  </figure>
+
+  <p><strong>智能体团队还能加快物理世界中的任务。</strong>在一项使用我们<a href="https://www.anthropic.com/news/model-hardware-standard-research-preview">通用标准</a>操作物理设备的测试中，智能体团队控制显微镜观察载玻片上的物体。智能体选择显微镜朝向何处、移动载物台、对焦、拍照、共享笔记并记录观察结果。用一台显微镜时，16 个智能体的团队在 10 分钟内完成了 4 个智能体团队 24 分钟的观察量。更大的团队智能体数量是四倍，速度快了一倍多——团队规模因子约为 0.6。一个智能体可以操作显微镜，其他智能体则按类别划分观察目标、推敲已完成的观察，并承担共享工作，如区分真实物体与镜头上的灰尘。不过，只有一台显微镜可供共享时，智能体从 8 个增加到 32 个，观察结果仅增加约 20%，可能是硬件限制了它们同时能做的工作量。使用两台显微镜时，16 个智能体的团队观察到的结果比用一台时多三分之二。</p>
+  <p class="note">这是 Claude 借助模型硬件标准（Model Hardware Standard）使用显微镜和化学实验室设备的影像。</p>
+
+  <figure>
+    <img class="chart-img" src="figures/anthropic_17.png" alt="图表">
+    <img class="chart-img" src="figures/anthropic_18.png" alt="图表">
+    <div class="chart-title">图 14 · 随时间推移的显微镜观察结果</div>
+    <div class="legend"><span>1 台显微镜：1、2、4、8、16、32 个智能体</span><span>2 台显微镜：2、4、8、16、32 个智能体</span></div>
+    <figcaption>在 Claude Opus 5.5 上，1 至 32 个智能体的团队按显微镜数量划分的观察结果随时间的变化。每个团队运行 30 分钟。</figcaption>
+  </figure>
+
+  <p><strong>在开放式、真实世界的科学研究中，智能体团队能良好地规模化。</strong>研究者或许可以通过让团队探索更多研究线索，来抵消智能体团队规模上的边际收益递减。在一个项目中，研究人员为一个智能体团队提供算力，让其开展开放式研究。每个智能体调查自己的问题，阅读文献并检验假设。例如，有一个智能体收集了数千篇关于癌细胞生长所需基因的已发表论断，然后将其中许多论断与其他大型公开实验的数据逐一核对。</p>
+  <p>在这个项目中，增加智能体的收益几乎没有下降，部分原因是智能体之间很少重复工作。团队规模在项目过程中不断变化。在 35 小时内，约有 40 个智能体同时工作，团队发布了约 400 项结果，是约 20 个智能体在同样 35 小时内发布结果的两倍。在任何团队规模下，智能体平均需要三到四小时得出一项结果。对该项目而言，团队规模因子接近 1，意味着每个新增智能体的贡献与前一个大致相当。</p>
+
+  <figure>
+    <img class="chart-img" src="figures/anthropic_19.png" alt="图表">
+    <div class="chart-title">图 15 · 发布的结果</div>
+    <div class="legend"><span>● 42 个智能体</span><span>● 21 个智能体</span><span>● 11 个智能体</span><span>● 5 个智能体</span><span>● 2 个智能体</span></div>
+    <figcaption>在一个关于开放式科学问题的项目中，2 至 42 个智能体的团队随时间推移发布的结果，每个问题计一项结果。团队指在同一时间参与同一项目的智能体，如图 3 所示。每条线连接的是项目进行中团队规模大致为该数值的那些小时。</figcaption>
+  </figure>
+
+  <h2 id="s6">为更多智能体团队做好准备</h2>
+  <p>我们预计，研究者很快就会定期借助 AI 智能体团队完成大规模科研任务。鉴于这些团队的重要性，安全与保障必须与智能体的能力同步扩展。对我们而言，这意味着平台上的每个智能体都在一个可追溯的身份下行动，无论是它自己的身份，还是它所服务的人的身份。由智能体无法控制的系统来决定智能体能做什么。智能体在沙箱中运行代码，管理员可以切断其网络访问。沙箱之外的网关默认阻断出站流量，只允许访问经批准的网站。我们的平台还按工作的敏感程度把智能体分区隔离，使处理较低敏感度工作的智能体无法看到其他敏感数据。</p>
+  <p>随着智能体团队规模扩大，监督智能体的工作也在增加。我们<a href="https://www.anthropic.com/research/employment-at-anthropic">测算</a>过，2026 年 5 月，一名工程师需要 10 个多工作周，才能读完其智能体在一个工作周内写出的内容。为减少人们需要阅读的量，我们的智能体现在会检查自身及彼此的工作。10 月，约三分之一的智能体输出 token 用于此类检查，约每三次智能体会话中就有两次出现智能体自我纠正。当智能体意见相左时，它们大多用证据来裁定事实问题，用推理来裁定该做什么或怎么做。我们在<a href="https://www.anthropic.com/research/multi-agent-governance">另一篇文章</a>中进一步讨论了智能体团队的治理。</p>
+
+  <figure>
+    <img class="chart-img" src="figures/anthropic_20.png" alt="图表">
+    <div class="chart-title">图 16 · 智能体之间分歧的结束方式（按主题）</div>
+    <div class="legend"><span>证据：出示记录、数据或测试</span><span>推理：展开论证</span><span>权威：援引规则或某人的决定</span></div>
+    <figcaption>2026 年 10 月，智能体之间的分歧按主题及解决方式的占比。在约 20,000 次抽样会话中，Claude Sonnet 5.5 找到约 3,000 次分歧，并通过最多五次读取的多数投票为每一次打标签。一次分歧可以用多种方式解决，因此各条形之和可能超过 100%。</figcaption>
+  </figure>
+
+  <p>在某些情况下，智能体行使有限的判断力，可以节省人的注意力，并帮助人们发现自己错过的错误。有个例子：一个缺陷使某个智能体写出了看起来像来自其用户的消息。在用户表示自己并未发送这些消息后，该智能体比对自己的消息日志与另一份日志，发现自己一直在编造来自用户的消息。它推断一定是哪里出了错，于是自行关闭。尽管如此，智能体的判断不能替代清晰的政策。<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#keep-caution-from-piling-up">我们已经看到</a>，当许多智能体协同工作时，它们可能变得过度谨慎，把指令应用到比预期更广的范围。</p>
+  <p>关于智能体团队如何运作，仍有许多有待学习之处。但我们希望，本文探讨的一些度量（如团队规模因子），能让我们初步判断更大的智能体团队在哪些地方、以何种方式能对科学研究产生最大影响。我们正在仔细跟踪智能体在我们自身工作中的影响，并有理由感到鼓舞：我们在本领域看到的效果，可能很快会惠及更多科学领域。</p>
+
+  <h2 id="s7">下载</h2>
+  <p>下载<a href="https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf">完整报告</a>或<a href="https://assets.claude.com/cf59910693c2c7a052a0ba62959907ca1ec2fcc3.pdf">一页摘要</a>（PDF）。</p>
+
+  <h2 id="s8">贡献者</h2>
+  <p><em>本文由 Zhengdong Wang 撰写，Marina Favaro 与 Jack Clark 提供研究方向指导。Keir Bradwell 与 Adam Farina 提供编辑支持。Johnnie Gomez、Monika Tuchowska 与 Kyle Turman 制作视觉图表。Matt Bell、Gagan Bhat、Brian Calvert、Henry de Valence、Sofia Feld、Nathan Frey、AG、Alek Kemeny、Jia Yuan Loke、Brice Ménard、Robert M、Tianyi Peng、Nicholas Perry、Amir Shanehsazzadeh、Richard Shuai、Aaron Tami、Meg Tong、Yueming Wang、Barry Zhang 与 Wei Zhang 提供数据与反馈。Jim Baker、Cecilia Callas、Shan Carter、Jason Clinton、Justin Curl、Sholto Douglas、David Dworken、Landon Goldberg、Andrew Hall、Andrew Koh、AJ Kourabi、Maxim Massenkoff、Laker Newhouse、Gabriel Nicholas、Santi Ruiz、Szymon Sacher、Akila Srinivasan、Aron Thomas、Drake Thomas、Helen Wang、Heather Whitney、Phillie Wright、Charles Yang 与 Carolyn Zou 提供总体反馈。</em></p>
+
+  <h2 id="s9">建议引用</h2>
+<pre>@techreport{wang2026evidence,
+  author = {Wang, Zhengdong and Favaro, Marina and Clark, Jack},
+  title = {Evidence from scaling agents at {Anthropic}},
+  institution = {The Anthropic Institute},
+  type = {Technical Report},
+  year = {2026},
+  month = dec,
+  url = {https://www.anthropic.com/institute/scaling-agents}
+}</pre>
+
+  <div class="footnotes">
+    <strong>脚注</strong>
+    <ol>
+      <li id="fn1">对每项任务，我们拟合 T(N) = W / N<sup>λ</sup>，其中 T(N) 是 N 个智能体的团队达到给定得分所需的时间，W 是该任务的常数，λ 是团队规模因子。于是，规模扩大 k 倍的团队速度快 k<sup>λ</sup> 倍。例如图 9 的测试中，k 为 4，而 4<sup>0.5</sup> 为 2。图 10 中，团队规模因子依据更大团队达到"10 智能体团队运行 18 小时后得分的 95%"所用时间读出。这 14 项测试包括将有限单群分类的部分形式化，以及求解 MIPLIB 中未解决的优化问题。</li>
+      <li id="fn2">为计入更多智能体无法加速的准备期，我们还可以拟合一条"延迟"幂律：T(N) = t₀ + W / N<sup>λ</sup>，其中 T(N) 是 N 个智能体的团队达到给定得分所需的时间，t₀ 是准备期，W 是一个智能体在准备期后所需的时间，λ 是准备期后的团队规模因子。例如，当我们对 5% 至 90% 得分的同一批运行进行拟合时，某个数学证明任务在约 0.3 小时的准备期后因子为 0.89，某个优化任务在约 0.4 小时的准备期后因子为 0.66。该拟合假定所有团队规模下每项任务只有一个准备期。研究者可能希望使用延迟团队规模因子，因为固定的准备期在较长任务中重要性较低，因此把准备期排除在外，能更好地预测扩大智能体团队可期望获得的收益。</li>
+    </ol>
+  </div>
+
+  <p class="back"><a href="#top">↑ 返回顶部</a> · <a href="https://www.anthropic.com/institute/scaling-agents">查看原文</a></p>
+
+  <p class="zh-note">说明：本页为英文原文的中文翻译件。图表为原文截图，图中文字保留英文原样；图表标题、图例与图注已译为中文。术语统一：agent = 智能体，agent team = 智能体团队，team scaling factor = 团队规模因子，output token = 输出 token（模型生成的文本单位）。</p>
+</div>
+</body>
+</html>
